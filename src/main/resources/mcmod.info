@@ -1,0 +1,9 @@
+[{
+  "modid": "journeymapbiome",
+  "name": "JourneyMap Biome",
+  "description": "A searchable biome overlay for JourneyMap 5 via Navigator.",
+  "version": "0.1.1",
+  "mcversion": "1.7.10",
+  "authorList": [],
+  "dependencies": ["navigator", "journeymap", "endlessids"]
+}]

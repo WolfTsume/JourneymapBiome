@@ -1,0 +1,16 @@
+plugins {
+    id 'com.gtnewhorizons.gtnhconvention'
+}
+
+version = '0.1.1'
+ext.modVersion = version
+minecraft.injectedTags.put('VERSION', project.version.toString())
+
+tasks.named('test', Test) {
+    def sampleWorld = providers.gradleProperty('sampleWorld').orNull
+    if (sampleWorld != null) {
+        systemProperty 'sampleWorld', file(sampleWorld).absolutePath
+        outputs.upToDateWhen { false }
+    }
+    testLogging { events 'passed', 'skipped', 'failed'; exceptionFormat 'full'; showStandardStreams = true }
+}

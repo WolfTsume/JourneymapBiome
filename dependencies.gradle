@@ -1,0 +1,21 @@
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.isFile()) {
+    localPropertiesFile.withReader("UTF-8") { localProperties.load(it) }
+}
+def modsPath = (findProperty("modsDir") ?: localProperties.getProperty("modsDir", "")).trim()
+if (!modsPath) {
+    throw new GradleException("Set modsDir in local.properties or pass -PmodsDir=<GTNH mods directory>")
+}
+def modsDir = file(modsPath)
+dependencies {
+    for (String name : ['navigator-1.1.10.jar', 'journeymap-1.7.10-5.2.24-fairplay.jar', 'endlessids-mc1.7.10-1.7.4.jar']) {
+        def mod = new File(modsDir, name)
+        if (!mod.isFile()) throw new GradleException("Missing " + mod + ", specify -PmodsDir=...")
+        compileOnly files(mod)
+        testImplementation files(mod)
+    }
+    // Use the instance's real NECH implementation in the optional integration tests.
+    testRuntimeOnly fileTree(dir: modsDir, include: 'nech-*.jar')
+    testImplementation("junit:junit:4.13.2")
+}
