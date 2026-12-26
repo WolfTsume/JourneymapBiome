@@ -1,7 +1,7 @@
 # JourneyMap Biome
 
-[!NOTE]
-本项目使用AI构建
+> [!NOTE]
+> 本项目使用AI构建
 
 GTNH 2.9.3 客户端扩展。在 JourneyMap 全屏地图查看已测绘区域的生物群系，支持搜索和边界描边。
 
